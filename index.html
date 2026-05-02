@@ -3,351 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Portfolio</title>
+  <title>ChatTunes - Chat + Song Search</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #22d3ee;
-      --accent-2: #38bdf8;
-      --max-width: 1100px;
+      --bg: #0b1020;
+      --panel: #131a2f;
+      --soft: #1a2240;
+      --text: #eef2ff;
+      --muted: #9aa6d1;
+      --accent: #7c3aed;
+      --accent2: #22d3ee;
+      --ok: #34d399;
+      --danger: #f87171;
     }
-
     * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(180deg, #020617 0%, #0f172a 60%, #111827 100%);
+      font-family: Inter, Arial, sans-serif;
       color: var(--text);
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(100% - 2rem, var(--max-width));
-      margin-inline: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(2, 6, 23, 0.85);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-    }
-
-    .nav {
+      background: radial-gradient(circle at 10% 10%, #20264a, var(--bg));
+      min-height: 100vh;
       display: flex;
+      justify-content: center;
       align-items: center;
-      justify-content: space-between;
-      min-height: 64px;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--accent);
-    }
-
-    .menu-btn {
-      display: none;
-      background: transparent;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .nav-links {
-      display: flex;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      gap: 1rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-    }
-
-    section {
-      padding: 5rem 0 4rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    #home {
-      min-height: calc(100vh - 64px);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding-top: 3rem;
-    }
-
-    h1, h2, h3 {
-      margin: 0 0 1rem;
-      line-height: 1.2;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
-      color: var(--accent-2);
-    }
-
-    p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .hero p {
-      margin-inline: auto;
-      max-width: 700px;
-      font-size: 1.08rem;
-    }
-
-    .cta {
-      margin-top: 1.6rem;
-      display: inline-block;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #0b1120;
-      font-weight: 700;
-      padding: 0.75rem 1.1rem;
-      border-radius: 10px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1.2rem;
-    }
-
-    .card {
-      background: rgba(17, 24, 39, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 12px;
       padding: 1rem;
     }
-
-    .skills-list {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      padding: 0;
-      margin: 1rem 0 0;
-    }
-
-    .skills-list li {
-      padding: 0.45rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid rgba(34, 211, 238, 0.5);
-      color: #bae6fd;
-      font-size: 0.9rem;
-      background: rgba(14, 116, 144, 0.15);
-    }
-
-    .contact-form {
-      margin-top: 1rem;
+    .app {
+      width: min(100%, 1100px);
+      background: rgba(8, 12, 25, 0.8);
+      border: 1px solid #29335e;
+      border-radius: 18px;
+      overflow: hidden;
       display: grid;
-      gap: 0.8rem;
-      max-width: 680px;
+      grid-template-columns: 1.1fr 1fr;
+      min-height: 78vh;
+      backdrop-filter: blur(8px);
     }
-
-    input, textarea {
-      width: 100%;
-      background: #0b1220;
+    .panel { padding: 1rem; }
+    .chat-panel { border-right: 1px solid #2b3764; display: flex; flex-direction: column; }
+    h1 { margin: 0 0 .4rem; font-size: 1.35rem; }
+    .subtitle { color: var(--muted); margin: 0 0 .9rem; font-size: .92rem; }
+    .messages {
+      flex: 1;
+      overflow: auto;
+      background: var(--panel);
+      border: 1px solid #2c3868;
+      border-radius: 12px;
+      padding: .85rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .bubble {
+      max-width: 78%;
+      padding: .65rem .8rem;
+      border-radius: 12px;
+      line-height: 1.45;
+      font-size: .95rem;
+      word-wrap: break-word;
+    }
+    .me { align-self: flex-end; background: linear-gradient(90deg, var(--accent), #5b21b6); }
+    .bot { align-self: flex-start; background: var(--soft); border: 1px solid #334171; }
+    .chat-form { display: flex; gap: .5rem; margin-top: .8rem; }
+    input, button { font: inherit; border-radius: 10px; }
+    #chatInput, #searchInput {
+      flex: 1;
+      background: #0e1630;
+      border: 1px solid #324171;
       color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 10px;
-      padding: 0.75rem;
-      font: inherit;
+      padding: .66rem .75rem;
     }
-
-    textarea { min-height: 130px; resize: vertical; }
-
-    button[type="submit"] {
-      width: fit-content;
-      background: var(--accent);
-      color: #06202c;
-      border: none;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
+    button {
+      border: 0;
       cursor: pointer;
-      font-weight: 700;
+      padding: .66rem .9rem;
+      color: #fff;
+      background: linear-gradient(90deg, var(--accent), #4f46e5);
+      font-weight: 600;
     }
-
-    footer {
-      padding: 1.2rem 0 2rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+    button.secondary { background: linear-gradient(90deg, #0891b2, #2563eb); }
+    .music-panel { display: flex; flex-direction: column; gap: .8rem; }
+    .search-row { display: flex; gap: .5rem; }
+    .status { min-height: 1.2rem; color: var(--muted); font-size: .88rem; }
+    .results { overflow: auto; display: grid; gap: .6rem; }
+    .song {
+      background: var(--panel);
+      border: 1px solid #2d3969;
+      border-radius: 12px;
+      padding: .6rem;
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: .65rem;
+      align-items: center;
     }
-
+    .song img { width: 58px; height: 58px; border-radius: 8px; }
+    .meta strong { display: block; font-size: .95rem; }
+    .meta span { color: var(--muted); font-size: .84rem; }
+    .controls { display: flex; flex-direction: column; gap: .35rem; }
+    .controls button { padding: .45rem .7rem; font-size: .84rem; }
+    .controls .play { background: linear-gradient(90deg, #059669, var(--ok)); }
+    .controls .stop { background: linear-gradient(90deg, #ef4444, var(--danger)); }
+    audio { width: 100%; margin-top: .4rem; }
     @media (max-width: 900px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 700px) {
-      .menu-btn { display: inline-block; }
-
-      .nav-links {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 64px;
-        background: rgba(2, 6, 23, 0.97);
-        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-        flex-direction: column;
-        padding: 0.8rem 1rem 1rem;
-        gap: 0.6rem;
-        transform: scaleY(0);
-        transform-origin: top;
-        opacity: 0;
-        pointer-events: none;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-      }
-
-      .nav-links.open {
-        transform: scaleY(1);
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .grid { grid-template-columns: 1fr; }
+      .app { grid-template-columns: 1fr; }
+      .chat-panel { border-right: 0; border-bottom: 1px solid #2b3764; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#home" class="brand">MyPortfolio</a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">☰</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main>
-    <section id="home">
-      <div class="container hero">
-        <h1>Hello, I'm Your Name</h1>
-        <p>I build clean, responsive, and user-friendly websites. This simple portfolio showcases who I am, what I do, and a few projects I've worked on.</p>
-        <a class="cta" href="#projects">View Projects</a>
+  <main class="app">
+    <section class="panel chat-panel">
+      <h1>💬 Chat Room</h1>
+      <p class="subtitle">A simple local chat simulation. Ask for songs and use the search panel.</p>
+      <div class="messages" id="messages">
+        <div class="bubble bot">Hi! Try: <em>"Find relaxing songs"</em> or search by artist name on the right 🎵</div>
       </div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Type a message..." required />
+        <button type="submit">Send</button>
+      </form>
     </section>
 
-    <section id="about">
-      <div class="container">
-        <h2>About</h2>
-        <p>I'm a passionate web developer focused on creating modern web experiences with accessible design and efficient code. I enjoy turning ideas into practical digital products.</p>
+    <section class="panel music-panel">
+      <h1>🎶 Song Search & Play</h1>
+      <div class="search-row">
+        <input id="searchInput" type="text" placeholder="Search songs or artist (e.g. Adele)" />
+        <button class="secondary" id="searchBtn">Search</button>
       </div>
-    </section>
-
-    <section id="skills">
-      <div class="container">
-        <h2>Skills</h2>
-        <ul class="skills-list">
-          <li>HTML5</li>
-          <li>CSS3</li>
-          <li>JavaScript (ES6+)</li>
-          <li>Responsive Design</li>
-          <li>Accessibility</li>
-          <li>Git & GitHub</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <h2>Projects</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Project One</h3>
-            <p>A landing page built with semantic HTML and modern CSS layout techniques.</p>
-          </article>
-          <article class="card">
-            <h3>Project Two</h3>
-            <p>A simple JavaScript app with dynamic UI interactions and local data handling.</p>
-          </article>
-          <article class="card">
-            <h3>Project Three</h3>
-            <p>A mobile-first website design focused on readability and fast performance.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <h2>Contact</h2>
-        <p>Want to collaborate? Send me a message.</p>
-        <form class="contact-form" id="contactForm">
-          <input type="text" name="name" placeholder="Your name" required />
-          <input type="email" name="email" placeholder="Your email" required />
-          <textarea name="message" placeholder="Your message" required></textarea>
-          <button type="submit">Send Message</button>
-          <p id="formMessage" aria-live="polite"></p>
-        </form>
-      </div>
+      <p class="status" id="status">Ready to search songs.</p>
+      <div class="results" id="results"></div>
+      <audio id="player" controls></audio>
     </section>
   </main>
 
-  <footer>
-    <div class="container">© <span id="year"></span> Your Name. All rights reserved.</div>
-  </footer>
-
   <script>
-    const menuBtn = document.querySelector('.menu-btn');
-    const navLinks = document.querySelector('#nav-links');
-    const navAnchors = document.querySelectorAll('.nav-links a');
+    const messages = document.getElementById('messages');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const results = document.getElementById('results');
+    const statusEl = document.getElementById('status');
+    const player = document.getElementById('player');
 
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-    });
+    const addMessage = (text, sender = 'bot') => {
+      const bubble = document.createElement('div');
+      bubble.className = `bubble ${sender}`;
+      bubble.textContent = text;
+      messages.appendChild(bubble);
+      messages.scrollTop = messages.scrollHeight;
+    };
 
-    navAnchors.forEach(anchor => {
-      anchor.addEventListener('click', () => {
-        navAnchors.forEach(a => a.classList.remove('active'));
-        anchor.classList.add('active');
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
+    chatForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const msg = document.getElementById('formMessage');
-      msg.textContent = 'Thanks! Your message has been captured locally.';
-      e.target.reset();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMessage(text, 'me');
+      chatInput.value = '';
+
+      const lower = text.toLowerCase();
+      if (lower.includes('find') || lower.includes('song') || lower.includes('music')) {
+        addMessage('Great! I copied your message into search. Hit Search to fetch songs.');
+        searchInput.value = text.replace(/find|song|songs|music/gi, '').trim() || text;
+      } else {
+        addMessage('Nice message! If you want music, ask me to find songs 🎧');
+      }
+    });
+
+    const renderSongs = (songs) => {
+      results.innerHTML = '';
+      songs.forEach((song) => {
+        const card = document.createElement('article');
+        card.className = 'song';
+        card.innerHTML = `
+          <img src="${song.artworkUrl100}" alt="${song.trackName} cover" />
+          <div class="meta">
+            <strong>${song.trackName}</strong>
+            <span>${song.artistName} · ${song.collectionName || 'Single'}</span>
+          </div>
+          <div class="controls">
+            <button class="play">Play</button>
+            <button class="stop">Stop</button>
+          </div>
+        `;
+        const playBtn = card.querySelector('.play');
+        const stopBtn = card.querySelector('.stop');
+
+        playBtn.addEventListener('click', () => {
+          if (!song.previewUrl) {
+            statusEl.textContent = 'No preview available for this track.';
+            return;
+          }
+          player.src = song.previewUrl;
+          player.play();
+          statusEl.textContent = `Now playing preview: ${song.trackName} - ${song.artistName}`;
+        });
+
+        stopBtn.addEventListener('click', () => {
+          player.pause();
+          player.currentTime = 0;
+          statusEl.textContent = 'Playback stopped.';
+        });
+
+        results.appendChild(card);
+      });
+    };
+
+    const searchSongs = async () => {
+      const term = searchInput.value.trim();
+      if (!term) {
+        statusEl.textContent = 'Enter a song or artist first.';
+        return;
+      }
+      statusEl.textContent = `Searching for "${term}"...`;
+      results.innerHTML = '';
+
+      try {
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=12`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Search request failed');
+        const data = await res.json();
+        if (!data.results?.length) {
+          statusEl.textContent = `No songs found for "${term}".`;
+          return;
+        }
+        renderSongs(data.results);
+        statusEl.textContent = `Found ${data.results.length} songs for "${term}".`;
+      } catch (err) {
+        statusEl.textContent = 'Could not fetch songs. Check connection and try again.';
+      }
+    };
+
+    searchBtn.addEventListener('click', searchSongs);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchSongs();
     });
   </script>
 </body>
